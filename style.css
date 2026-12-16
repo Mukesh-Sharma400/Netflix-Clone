@@ -1,286 +1,176 @@
+/* Shared by every page */
+:root {
+  --red: #e50914;
+  --red-dark: #b80710;
+  --soft: #b3b3b3;
+  --line: #222;
+  --side: clamp(1rem, 4vw, 4rem);
+}
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+html {
+  color-scheme: dark;
+}
 body {
   font-family: Helvetica, Arial, sans-serif;
+  line-height: 1.4;
   background-color: black;
   color: white;
-  overflow-x: hidden;
 }
-.banner img {
-  height: 100%;
-  width: 100%;
-  z-index: -1;
+img,
+video,
+iframe {
+  display: block;
+  max-width: 100%;
 }
-.banner:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 715px;
-  z-index: 0;
-  background: rgba(0, 0, 0, 0.4);
-  background-image: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.8) 0,
-    rgba(0, 0, 0, 0) 60%,
-    rgba(0, 0, 0, 0.8) 100%
-  );
+img {
+  height: auto;
+}
+a {
+  color: white;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+.demo-note {
+  padding: 0.5rem var(--side);
+  font-size: 0.875rem;
+  text-align: center;
+  background-color: #262626;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  background-color: var(--red);
+  cursor: pointer;
+}
+.button:hover {
+  background-color: var(--red-dark);
+}
+.button-large {
+  padding: 0.9rem 2rem;
+  font-size: 1.25rem;
+}
+.button-white {
+  color: black;
+  background-color: white;
+}
+.button-white:hover {
+  background-color: #d0d0d0;
+}
+.button-gray {
+  background-color: #555;
+}
+.button-gray:hover {
+  background-color: #404040;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem var(--side);
 }
 .topbar img {
-  position: absolute;
-  top: 0;
-  width: 10rem;
-  margin: 1rem 0rem 0rem 3rem;
+  width: clamp(7rem, 20vw, 10rem);
 }
-#login {
-  display: flex;
-  position: absolute;
-  top: 0;
-  right: 4rem;
-  margin-top: 1.5rem;
-  z-index: 1;
-}
-#login a {
-  color: white;
-  text-decoration: none;
-  margin-left: 3rem;
-  background-color: #e50910;
-  padding: 8px 18px;
-  border-radius: 4px;
-}
-.dropbox {
-  background-color: black;
-  color: white;
-  padding: 8px 10px;
-  border-radius: 3px;
-}
-.container {
-  position: absolute;
-  top: 40%;
-  width: 100%;
-  text-align: center;
-}
-.container h1 {
-  font-size: 3rem;
-}
-.container h3 {
-  font-size: 1.7rem;
-  font-weight: 100;
-  margin: 13px 0px;
-}
-.container p {
-  font-size: 1.2rem;
-  margin: 20px 0px;
-}
-.container #email,
-.faq #email {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.container #email input:placeholder-shown,
-.faq #email input:placeholder-shown {
-  font-size: 1rem;
-}
-.container #email input,
-.faq #email input {
-  height: 3rem;
-  font-size: 1.5rem;
-  width: 27rem;
-  padding: 5px 5px 5px 10px;
-  border: none;
-  border-top-left-radius: 2px;
-  border-bottom-left-radius: 2px;
-  outline: none;
-}
-.container #email a,
-.faq #email a {
-  width: 13rem;
-  font-size: 1.5rem;
-  background-color: #e50910;
-  padding: 13px 0px;
-  color: white;
-  text-decoration: none;
-  border-top-right-radius: 2px;
-  border-bottom-right-radius: 2px;
-  text-align: center;
-}
-#card1,
-#card2,
-#card3,
-#card4 {
-  display: inline-grid;
-  grid-template-columns: 50% 50%;
+
+/* Top of the landing and sign-in pages: text over a darkened picture */
+.hero,
+.signin {
   position: relative;
-  text-align: left;
-  align-items: center;
-  margin: 0 5rem;
-}
-.cards h1 {
-  font-size: 3rem;
-}
-.cards p {
-  font-size: 1.5rem;
-  margin-top: 1rem;
-}
-.cards img {
-  height: 100%;
-  width: 100%;
-}
-.cards video {
-  position: absolute;
-  right: 0;
-}
-#card1 video {
-  margin: 5.4rem 4.8rem 0rem 0rem;
-  width: 25.1rem;
-  z-index: -1;
-}
-#gif {
-  position: absolute;
+  isolation: isolate;
   display: flex;
-  border: rgba(255, 255, 255, 0.25) 2px solid;
-  border-radius: 15px;
-  width: fit-content;
-  padding: 1rem 1rem 1rem 1rem;
-  bottom: 1.5rem;
-  left: 0;
-  margin-left: 6rem;
-  background-color: black;
-  z-index: 1;
+  flex-direction: column;
+  min-height: min(90vh, 50rem);
 }
-#gif img {
-  height: 70px;
-  width: 50px;
+.hero-picture {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-#gif h3 {
-  font-weight: 200;
-  font-size: 1.2rem;
-  margin: 5px 0px 0px 15px;
-  width: 200px;
-}
-#gif p {
-  font-weight: 100;
-  font-size: 1rem;
-  color: #0071eb;
-  margin-left: 15px;
-  width: 200px;
-}
-#card3 video {
-  margin: 2rem 6.8rem 0rem 0rem;
-  width: 21rem;
+.hero::before,
+.signin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   z-index: -1;
+  background: linear-gradient(
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.6) 50%,
+    rgba(0, 0, 0, 0.9)
+  );
 }
-.faq h1 {
-  font-size: 3rem;
-  text-align: center;
-  margin: 3rem 0;
+
+.signin-card {
+  display: grid;
+  gap: 1.5rem;
+  width: min(28rem, 100% - 2rem);
+  margin: auto;
+  padding: clamp(1.5rem, 6vw, 3.5rem);
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.8);
 }
-/* .faq h2 {
-  font-size: 1.7rem;
-  font-weight: 100;
-  width: 45rem;
-  background-color: #303030;
-  margin: 0.5rem auto;
-  padding: 1.5rem 2rem;
+.signin-card p {
+  color: var(--soft);
 }
-.faq h2:hover {
-  cursor: pointer;
+
+.trailer {
+  display: grid;
+  gap: 1.25rem;
+  /* Never wider than fits the height of the screen */
+  width: min(100% - 2rem, 75rem, 125vh);
+  margin: 1.5rem auto;
 }
-.faq #plus {
-  float: right;
-  font-size: 2rem;
-  font-weight: 100;
-} */
-.faq p {
-  font-size: 1.2rem;
-  text-align: center;
-  margin-top: 5rem;
-}
-.accordion {
-  font-size: 1.7rem;
-  background-color: #303030;
-  color: white;
-  cursor: pointer;
-  padding: 25px;
-  width: 60%;
-  text-align: left;
+.trailer iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
   border: none;
-  outline: none;
-  transition: 0.4s;
+  background-color: #111;
 }
-.panel {
-  width: 60%;
-  color: white;
-  margin-bottom: 10px;
-  background-color: #303030;
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.2s ease-out;
-  transform: translate(33.35%);
+.trailer p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
 }
-.panel p {
-  font-size: 1.7rem;
-  text-align: left;
-  margin: 0;
-  padding: 25px;
-  border-top: black 1.5px solid;
-}
-.accors {
-  text-align: center;
-}
-.accordion:after {
-  content: "+";
-  font-size: 30px;
-  color: white;
-  float: right;
-  margin-left: 5px;
-}
-.active:after {
-  content: "+";
-  transform: rotate(45deg);
-}
-.faq #email {
-  padding: 2rem 0rem 5rem 0rem;
-}
+
 .footer {
-  color: #757575;
-  font-size: 0.8rem;
+  display: grid;
+  gap: 1rem;
+  padding: 2.5rem var(--side);
+  border-top: 8px solid var(--line);
+  font-size: 0.875rem;
+  color: var(--soft);
 }
-.footer h1 {
-  font-size: 1rem;
-  margin: 4rem 0rem 2rem 10rem;
-  font-weight: 100;
+.footer p {
+  max-width: 45rem;
 }
-.footer h3 {
-  font-weight: 100;
-  margin: 0rem 0rem 3rem 10rem;
+.footer a {
+  display: inline-block;
+  margin-right: 1.5rem;
+  padding: 0.25rem 0;
+  color: var(--soft);
 }
-.footer ul {
-  display: inline-table;
-  margin-left: 7rem;
-}
-.footer #firstcol {
-  margin-left: 10rem;
-}
-.footer ul li {
-  list-style-type: none;
-  margin-bottom: 1rem;
-}
-.footer ul li:hover {
-  cursor: pointer;
-  text-decoration: underline #757575 1px solid;
-}
-#bottombox {
-  margin: 3rem 0rem 2rem 10rem;
-  padding: 1rem 2rem;
-  font-size: 1rem;
-  color: #757575;
-}
-.divider {
-  background-color: #222;
-  height: 0.5rem;
+.footer a:hover {
+  color: white;
 }
