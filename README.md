@@ -43,3 +43,7 @@ To add a title, put its picture (about 560px wide) in `assets/posters`, named af
 ## Credits
 
 Netflix and all film and series names, pictures and logos belong to their owners.
+
+## Author
+
+Designed and developed by [Mukesh Sharma](https://mukesh-sharma.vercel.app/).
