@@ -1,0 +1,145 @@
+.hero-text {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  width: min(42rem, 100% - 2rem);
+  margin: auto;
+  padding: 2rem 0 4rem;
+  text-align: center;
+}
+.hero-text h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.hero-text .lead {
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+}
+
+.feature {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 3rem var(--side);
+  border-top: 8px solid var(--line);
+  text-align: center;
+}
+.feature h2,
+.faq h2 {
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.feature p {
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+.feature-picture {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.feature-picture > img {
+  width: 100%;
+}
+/* The videos play behind the see-through screens in the pictures */
+.feature-picture video {
+  position: absolute;
+  left: 50%;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+}
+.tv-video {
+  top: 46%;
+  width: 73%;
+}
+.devices-video {
+  top: 34%;
+  width: 63%;
+}
+
+.download {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  width: min(20rem, 85%);
+  padding: 0.6rem 0.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  text-align: left;
+  background-color: black;
+  transform: translateX(-50%);
+}
+.download img {
+  width: clamp(2.25rem, 8vw, 3.1rem);
+}
+.download div {
+  flex: 1;
+}
+.download span {
+  display: block;
+  font-size: 0.9rem;
+  color: #4a9dff;
+}
+
+.faq {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  padding: 4rem var(--side);
+  border-top: 8px solid var(--line);
+  text-align: center;
+}
+.faq h2 {
+  margin-bottom: 1.5rem;
+}
+.faq details {
+  width: min(52rem, 100%);
+  text-align: left;
+  background-color: #303030;
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary:hover {
+  background-color: #3d3d3d;
+}
+.faq summary::after {
+  content: "+";
+}
+.faq details[open] summary::after {
+  content: "−";
+}
+.faq details p {
+  padding: 1.1rem 1.4rem;
+  border-top: 1px solid black;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+.faq .button {
+  margin-top: 2rem;
+}
+
+@media (min-width: 800px) {
+  .feature {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    text-align: left;
+  }
+  .picture-first .feature-picture {
+    order: -1;
+  }
+}

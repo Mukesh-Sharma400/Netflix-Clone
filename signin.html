@@ -2,90 +2,50 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <link rel="stylesheet" href="signin.css" />
-    <link rel="icon" href="assets_v3/Netflix Fevicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Netflix</title>
+    <title>Continue to the demo – Netflix Clone</title>
+    <meta name="description" content="Open the unofficial Netflix Clone demo. No account needed." />
+    <link rel="icon" href="assets/favicon.ico" />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <body>
-      <section class="banner">
-        <img src="assets_v3/Big Banner.jpg" alt="Banner" />
-      </section>
-      <section class="topbar">
-        <div id="logo">
-          <a href="index.html"
-            ><img src="assets_v3/Netflix Logo.png" alt="Netflix Logo"
-          /></a>
-        </div>
-      </section>
-      <form action="moviezone.html" method="get">
-        <div class="container">
-          <h1>Sign In</h1>
-          <input
-            type="text"
-            placeholder="Email or phone number"
-            required
-            name="uname"
-            pattern="^([a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3})|(\d{10})$"
-          />
-          <input type="password" placeholder="Password" name="psw" required />
-          <button type="submit">Sign In</button>
-          <div class="belsign">
-            <label>
-              <input type="checkbox" checked="checked" name="remember" />
-              Remember me
-            </label>
-            <a href="#"> <span id="needhelp">Need help?</span></a>
-          </div>
-          <div class="facebook">
-            <img src="assets_v3/Facebook Logo.png" alt="" />
-            <p>Login with Facebook</p>
-          </div>
-          <div>
-            <p>
-              New to Netflix?
-              <a href="#"> <span id="signup">Sign up now</span></a
-              >.
-            </p>
-          </div>
-          <div class="smallpara">
-            <p>
-              This page is protected by Google reCAPTCHA to ensure you're not a
-              bot.
-              <a href="#"> <span id="learnmore">Learn more.</span></a>
-            </p>
-          </div>
-        </div>
-      </form>
-      <section class="footer">
-        <div>
-          <h1>Questions? Call 000-800-040-1843</h1>
-        </div>
-        <div>
-          <ul id="firstcol">
-            <li>FAQ</li>
-            <li>Cookie Preferences</li>
-          </ul>
-          <ul>
-            <li>Help Centre</li>
-            <li>Corporate Information</li>
-          </ul>
-          <ul>
-            <li>Terms of Use</li>
-          </ul>
-          <ul>
-            <li>Privacy</li>
-          </ul>
-        </div>
-        <div>
-          <select id="bottombox" class="dropbox">
-            <option value="English">English</option>
-            <option value="हिन्दी">हिन्दी</option>
-          </select>
-        </div>
-      </section>
-    </body>
+    <p class="demo-note">
+      Unofficial practice project. This is not Netflix and is not connected to
+      it.
+    </p>
+    <div class="signin">
+      <img class="hero-picture" src="assets/banner.jpg" alt="" />
+      <div class="topbar">
+        <a href="index.html"
+          ><img src="assets/logo.png" width="400" height="168" alt="Netflix Clone home"
+        /></a>
+      </div>
+      <main class="signin-card">
+        <h1>No sign-in needed</h1>
+        <p>
+          This is a practice project, not the real Netflix, so it has no
+          accounts and never asks for your email or password.
+        </p>
+        <a class="button button-large" href="moviezone.html">Continue to demo</a>
+        <p>
+          Looking for your account?
+          <a href="https://www.netflix.com">Go to netflix.com</a>
+        </p>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <p>
+        This is an unofficial project made to practise HTML, CSS and JavaScript.
+        Netflix and all film and series names, pictures and logos belong to
+        their owners.
+      </p>
+      <p>
+        <a href="https://github.com/Mukesh-Sharma400/Netflix-Clone"
+          >View the code on GitHub</a
+        >
+        <a href="https://www.netflix.com">Go to the real Netflix</a>
+      </p>
+    </footer>
   </body>
 </html>
